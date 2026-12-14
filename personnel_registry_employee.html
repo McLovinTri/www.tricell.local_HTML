@@ -1,0 +1,630 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+ <title>Tricell Laboratories Inc.</title>
+
+<!-------- GEMENSAMMA JAVASCRIPT-FILER -------->
+
+<script language="JavaScript" type="text/javascript" src="scripts/leftmenu.js"></script>
+
+<!-------- GEMENSAMMA CSS-FILER -------->
+
+<link rel="stylesheet" href="css/index.css" />
+<link rel="stylesheet" href="css/leftmenu.css" />
+
+<!-- CSS-kod som berör denna sida -->
+<style>
+#infomiddle
+{
+
+}
+#personnel
+{
+	width: 728px;
+	padding: 0px;
+	border: 0px;
+	border-collapse: collapse;
+}
+#photocol
+{
+	width: 166px;
+	padding: 0px;
+	border: 0px solid;
+}
+#photobox
+{
+	width: 164px;
+	padding: 0px;
+	border: 1px solid;
+	border-color: #000000;
+}
+#employeecode
+{
+	width: 166px;
+	padding-top: 6px;
+	padding-bottom: 6px;
+	background-color: #c5f7ff;
+	color: #686868;
+	font-weight: bold;
+	text-align: center;
+}
+#securitylevel
+{
+	width: 166px;
+	padding-top: 6px;
+	padding-bottom: 6px;
+	background-color: #70b8c3;
+	color: #000000;
+	font-weight: bold;
+	text-align: center;
+}
+.tablespacer
+{
+	height: 10px;
+}
+td.variablecol
+{
+	width: 135px;
+	height: 30px;
+	color: #686868;
+	font-weight: bold;
+	text-align: right;
+	vertical-align: center;
+}
+td.valuecol
+{
+	width: 245px;
+	height: 29px;
+	font-size: 16px;
+	font-weight: bold;
+	text-align: left;
+	vertical-align: center;
+}
+.blackline
+{
+	height: 1px;
+	background-color: #000000;
+}
+</style>
+
+<script language="JavaScript">
+function getQueryVariable(variable)
+{
+	var query = window.location.search.substring(1);
+	var vars = query.split("&");
+	for (var i = 0; i < vars.length; i++) 
+	{
+		var pair = vars[i].split("=");
+		if(pair[0] == variable)
+		{
+			return pair[1];
+		}
+	}
+}
+var employee = "data/"+decodeURI(getQueryVariable("employee"))+".xml";
+
+function readXMLfile(employee)
+{
+	var xmlhttp = new XMLHttpRequest();
+	xmlhttp.onload = function() 
+	{ 
+		getXMLdata(this);
+	};
+	xmlhttp.open("GET", employee, true);
+	xmlhttp.send();
+}
+
+function getXMLdata(xml)
+{
+	var xmlDoc = xml.responseXML;
+	
+	var employeeCode = xmlDoc.getElementsByTagName("Employee_code")[0].childNodes[0].nodeValue;
+	var name = xmlDoc.getElementsByTagName("Name")[0].childNodes[0].nodeValue;
+	var signatureDate = xmlDoc.getElementsByTagName("Date")[0].childNodes[0].nodeValue;
+	var date0fBirth = xmlDoc.getElementsByTagName("Date_of_birth")[0].childNodes[0].nodeValue;
+	var sex = xmlDoc.getElementsByTagName("Sex")[0].childNodes[0].nodeValue;
+	var height = xmlDoc.getElementsByTagName("Height")[0].childNodes[0].nodeValue;
+	var weight = xmlDoc.getElementsByTagName("Weight")[0].childNodes[0].nodeValue;
+	var bloodType = xmlDoc.getElementsByTagName("Blood_type")[0].childNodes[0].nodeValue;
+	var rank = xmlDoc.getElementsByTagName("Rank")[0].childNodes[0].nodeValue;
+	var securityAccessLevel = xmlDoc.getElementsByTagName("Security_level")[0].childNodes[0].nodeValue;
+	var department = xmlDoc.getElementsByTagName("Department")[0].childNodes[0].nodeValue;
+
+	var background = xmlDoc.getElementsByTagName("Background")[0].childNodes[0].nodeValue;
+	var strengths = xmlDoc.getElementsByTagName("Strengths")[0].childNodes[0].nodeValue;
+	var weaknesses = xmlDoc.getElementsByTagName("Weaknesses")[0].childNodes[0].nodeValue;
+
+	document.getElementById("info_employeeCode").innerHTML = employeeCode;
+	document.getElementById("info_employeeCode_box").innerHTML = employeeCode;
+	document.getElementById("info_photo").innerHTML = "<img src='photos/"+employeeCode+".jpg' width='164' />";
+	document.getElementById("info_name").innerHTML = name;
+	document.getElementById("info_date0fBirth").innerHTML = date0fBirth;
+	document.getElementById("info_sex").innerHTML = sex;
+	document.getElementById("info_height").innerHTML = height;
+	document.getElementById("info_weight").innerHTML = weight;
+	document.getElementById("info_bloodType").innerHTML = bloodType;
+	document.getElementById("info_rank").innerHTML = rank;
+	document.getElementById("info_securityAccessLevel").innerHTML = securityAccessLevel;
+	document.getElementById("info_department").innerHTML = department;
+
+	document.getElementById("info_background").innerHTML = background;
+	document.getElementById("info_strengths").innerHTML = strengths;
+	document.getElementById("info_weaknesses").innerHTML = weaknesses;
+
+
+}
+</script>
+</head>
+
+<body onLoad="readXMLfile(employee)">
+
+<!---- VÄNSTER MENY START ---->
+
+<div id="leftsidebar" class="sidebar">
+
+	<a href="javascript:void(0)" class="closemenubutton" onclick="closeMenu()">x</a>
+
+	<b><a href="company_presentation.html">Company Presentation</a></b>
+		<a href="pharmaceutical_research.html">1. Pharmaceutical Research</a>
+		<a href="natural_resources.html">2. Natural Resources</a>
+		<a href="shipping.html">3. Shipping</a>
+	<p />
+	<b><a href="history.html">History</a></b>
+	<p />
+	<b><a href="headquarters.html">Headquarters</a></b>
+		<a href="board_of_directors.html">Board of Directors</a>
+		<a href="international_suppliers.html">International Suppliers</a>
+		<a href="kijuju_laboratory.html">Kijuju Laboratory</a>
+		<a href="mariehamn_data_lab.html">Mariehamn Data Lab</a>
+	<p />
+	<b><a href="personnel_registry.html">Personnel Registry</a></b>
+
+</div>
+
+<!-- VÄNSTER MENY SLUT -->
+
+
+<!------------- HEADER START -------------->
+
+
+<!---- WEBBKARTA START ---->
+
+<div id="menubuttoncontainer">
+
+	<button class="openmenubutton" onclick="openMenu()">Sitemap</button>
+
+</div>
+
+<!---- WEBBKARTA SLUT ---->
+
+
+<!---- HEADER CONTAINER START ---->
+
+<div id="headercontainer">
+
+	<!-- CONTAINER VÄNSTER START -->
+
+	<div id="headerleft">
+		<img id="headerlogo" src="images/logo.gif" alt="Tricell Laboratories Inc." />
+	</div>
+
+	<!-- CONTAINER VÄNSTER SLUT -->
+
+
+	<!-- CONTAINER MITTEN START -->
+
+	<div id="headermiddle">
+
+		<!-- SOCIAL ICONS START -->
+
+		<table>	 
+	 	 <tr>
+	  	  <td class="socialicon"><a href="http:www.facebook.com"><img src="images/social_fb.gif" alt="Facebook" /></a></td>	
+	  	  <td class="socialicon"><a href="http:www.instagram.com"><img src="images/social_insta.gif" alt="Instagram" /></a></td>	
+	  	  <td class="socialicon"><a href="http:www.pinterest.com"><img src="images/social_pin.gif" alt="Pinterest" /></a></td>	
+	  	  <td class="socialicon"><a href="http:www.snapchat.com"><img src="images/social_snap.gif" alt="Snapchat" /></a></td>	
+	  	  <td class="socialicon"><a href="http:www.twitter.com"><img src="images/social_twitter.gif" alt="Twitter" /></a></td>	
+	  	  <td class="socialicon"><a href="http:www.youtube.com"><img src="images/social_youtube.gif" alt="YouTube" /></a></td>
+	 	 </tr>
+		</table>
+
+		<!-- SOCIAL ICONS SLUT -->
+
+	</div>
+
+	<!-- CONTAINER MITTEN SLUT -->
+
+
+	<!-- CONTAINER HÖGER START -->
+
+	<div id="headerright">
+
+		<!-- KONTAKTUPPGIFTER START -->
+
+		<table>	 
+	 	<tr>
+	 	 <td colspan="2" height="20" align="center" valign="top"><font class="contactheading">TRICELL LABORATORIES</font></td>
+		 </tr>
+		 <tr>
+		  <td class="contacticon"><img src="images/contact_phone.gif" alt="Phone Number" /></td>
+		  <td class="contactinfo">+324 (555)-541 236</td>
+		 </tr>
+		 <tr>
+		  <td class="contacticon"><img src="images/contact_fax.gif" alt="Fax Number" /></td>
+		  <td class="contactinfo">+324 (555)-543 626</td>
+		 </tr>
+		 <tr>
+		  <td class="contacticon"><img src="images/contact_mail.gif" alt="Email address" /></td>
+		  <td class="contactinfo">office@tricell.com</td>
+		 </tr>
+		 <tr>
+		  <td class="contacticon"><img src="images/contact_web.gif" alt="Website" /></td>
+		  <td class="contactinfo">www.tricell.com</td>
+		 </tr>
+		</table>
+
+		<!-- KONTAKTUPPGIFTER SLUT -->
+
+	</div>
+
+	<!-- CONTAINER HÖGER SLUT -->
+
+</div>
+<div style="clear: both;"></div>
+
+<!---- HEADER CONTAINER SLUT ---->
+
+<!----------- HEADER SLUT ------------>
+
+
+<!----------- MENY START ------------>
+
+<!-- GRÖN MENY BALK START -->
+
+<div id="menucontainerback"> 
+
+	<!-- BACK-KNAPP START -->
+	
+	<div class="menuitem">
+
+	<table>
+	<tr>
+	  <td class="mainmenuicon"><a href="personnel_registry.html"><img src="images/menu_back.png" alt="Back Button" /></a></td>	
+	 </tr>
+	</table>
+
+	</div>
+
+	<!-- BACK-KNAPP SLUT -->
+
+
+	<!-- MENY PRESENTATION START -->
+
+	<div class="menuitem">
+
+	<table>	 
+	 <tr>
+	  <td class="mainmenuicon"><img src="images/menu_company.png" alt="Company Presentation" /></td>
+	  <td class="mainmenutext"><a href="company_presentation.html">Company Presentation</a></td>
+	 </tr>
+	</table>
+		
+		<!-- UNDERMENY START -->
+
+		<div class="menudropitem">
+
+		<table>	
+	 	 <tr>
+	  	  <td class="mainmenudroptext"><a href="pharmaceutical_research.html">1. Pharmaceutical Research</a></td>
+	 	 </tr>
+	 	 <tr>
+	  	  <td class="mainmenudroptext"><a href="natural_resources.html">2. Natural Resources</a></td>
+	 	 </tr>
+	 	 <tr>
+	  	  <td class="mainmenudroptext"><a href="shipping.html">3. Shipping</a></td>
+	 	 </tr>
+		</table>
+
+		</div>
+
+		<!-- UNDERMENY SLUT -->					
+
+	</div>
+
+	<!-- MENY PRESENTATION SLUT -->
+
+
+	<!-- MENY HISTORY START -->
+
+	<div class="menuitem">
+
+	<table>	 
+	 <tr>
+	  <td class="mainmenuicon"><img src="images/menu_history.png" alt="History" /></td>
+	  <td class="mainmenutext"><a href="history.html">History</a></td>
+	 </tr>
+	</table>
+
+	</div>
+
+	<!-- MENY HISTORY SLUT -->
+
+
+	<!-- MENY DIRECTORS START -->
+
+	<div class="menuitem">
+
+	<table>	 
+	 <tr>
+	  <td class="mainmenuicon"><img src="images/menu_board.png" alt="Headquarters" /></td>
+	  <td class="mainmenutext"><a href="headquarters.html">Headquarters</a></td>
+	 </tr>
+	</table>
+		
+		<!-- UNDERMENY START -->
+
+		<div class="menudropitem">
+
+		<table>	
+	 	 <tr>
+	  	  <td class="mainmenudroptext"><a href="board_of_directors.html">Board of Directors</a></td>
+	 	 </tr>
+	 	 <tr>
+	  	  <td class="mainmenudroptext"><a href="international_suppliers.html">International Suppliers</a></td>
+	 	 </tr>
+	 	 <tr>
+	  	  <td class="mainmenudroptext"><a href="kijuju_laboratory.html">Kijuju Laboratory</a></td>
+	 	 </tr>
+	 	 <tr>
+	  	  <td class="mainmenudroptext"><a href="mariehamn_data_lab.html">Mariehamn Data Lab</a></td>
+	 	 </tr>
+		</table>
+
+		</div>
+
+		<!-- UNDERMENY SLUT -->	
+		
+	</div>
+
+	<!-- MENY DIRECTORS SLUT -->
+
+
+	<!-- MENY REGISTRY START -->
+
+	<div class="menuitem">
+
+	<table>	 
+	 <tr>
+	  <td class="mainmenuicon"><img src="images/menu_personnel.png" alt="Personnel Registry" /></td>
+	  <td class="mainmenutext"><a href="personnel_registry.html">Personnel Registry</a></td>
+	 </tr>
+	</table>
+
+	</div>
+
+	<!-- MENY REGISTRY SLUT -->
+
+</div>
+<div style="height :0px;clear: both;"></div>
+
+<!---- GRÖN MENY BALK SLUT ---->
+
+<!----------- MENY SLUT ------------>
+
+
+<!----------- INFO START ------------>
+
+<!-- YTTRE TABELL START -->
+
+<table class="infotable"> 
+ <tr> 
+  <td class="infotablecell">
+
+<h1>Personnel Registry - <span id="info_employeeCode"></span></h1> 
+  
+
+	<!-- MELLANTABELL START -->
+
+	<table id="infomiddle">
+	 <tr>
+	  <td width="166" valign="top">
+
+		<!-- INRE TABELL FOTO START -->
+		
+		<table id="photocol">
+		 <tr>
+		  <td id="photobox"><div id="info_photo"></div></td>
+		 </tr>
+
+		 <tr><td class="tablespacer"></td></tr>
+
+		 <tr>
+		  <td id="employeecode">EMPLOYEE CODE: </b><br /><b><div id="info_employeeCode_box"></div></b></td>
+		 </tr>
+
+		 <tr><td class="tablespacer"></td></tr>
+
+		 <tr>
+		  <td id="securitylevel">SECURITY ACCESS LEVEL: </b><br /><big><big><big><div id="info_securityAccessLevel"></div></big></big></big></td>
+		 </tr>
+		</table>
+
+		<!-- INRE TABELL FOTO SLUT -->
+
+	  </td>
+	  <td width="135" valign="top">
+
+		<!-- INRE TABELL VARIABLER START -->
+
+		<table>
+		 <tr>
+		  <td class="variablecol">NAME: &nbsp;</td>
+		 </tr>
+		 <tr><td class="tablespacer"></td></tr>
+		 <tr>
+		  <td class="variablecol">DOB: &nbsp;</td>
+		 </tr>
+		 <tr><td class="tablespacer"></td></tr>
+		 <tr>
+		  <td class="variablecol">SEX: &nbsp;</td>
+		 </tr>
+		 <tr><td class="tablespacer"></td></tr>
+		 <tr>
+		  <td class="variablecol">BLOOD TYPE: &nbsp;</td>
+		 </tr>
+		 <tr><td class="tablespacer"></td></tr>
+		 <tr>
+		  <td class="variablecol">HEIGHT: &nbsp;</td>
+		 </tr>
+		 <tr><td class="tablespacer"></td></tr>
+		 <tr>
+		  <td class="variablecol">WEIGHT: &nbsp;</td>
+		 </tr>
+		 <tr><td class="tablespacer"></td></tr>
+		 <tr>
+		  <td class="variablecol">DEPARTMENT: &nbsp;</td>
+		 </tr>
+		 <tr><td class="tablespacer"></td></tr>
+		 <tr>
+		  <td class="variablecol">RANK: &nbsp;</td>
+		 </tr>
+		 <tr><td class="tablespacer"></td></tr>
+		</table>
+
+		<!-- INRE TABELL VARIABLER SLUT -->
+
+	  </td>
+	  <td width="245" valign="top">
+
+		<!-- INRE TABELL VÄRDEN START -->
+
+		<table>
+		 <tr>
+		  <td class="valuecol"><div id="info_name"></div></td>
+		 </tr>
+		 <tr><td class="blackline"></td></tr>
+		 <tr><td class="tablespacer"></td></tr>
+		 <tr>
+		  <td class="valuecol"><div id="info_date0fBirth"></div></td>
+		 </tr>
+		 <tr><td class="blackline"></td></tr>
+		 <tr><td class="tablespacer"></td></tr>
+		 <tr>
+		  <td class="valuecol"><div id="info_sex"></div></td>
+		 </tr>
+		 <tr><td class="blackline"></td></tr>
+		 <tr><td class="tablespacer"></td></tr>
+		 <tr>
+		  <td class="valuecol"><div id="info_bloodType"></div></td>
+		 </tr>
+		 <tr><td class="blackline"></td></tr>
+		 <tr><td class="tablespacer"></td></tr>
+		 <tr>
+		  <td class="valuecol"><div id="info_height"></div></td>
+		 </tr>
+		 <tr><td class="blackline"></td></tr>
+		 <tr><td class="tablespacer"></td></tr>
+		 <tr>
+		  <td class="valuecol"><div id="info_weight"></div></td>
+		 </tr>
+		 <tr><td class="blackline"></td></tr>
+		 <tr><td class="tablespacer"></td></tr>
+		 <tr>
+		  <td class="valuecol"><div id="info_department"></div></td>
+		 </tr>
+		 <tr><td class="blackline"></td></tr>
+		 <tr><td class="tablespacer"></td></tr>
+		 <tr>
+		  <td class="valuecol"><div id="info_rank"></div></td>
+		 </tr>
+		 <tr><td class="blackline"></td></tr>
+		 <tr><td class="tablespacer"></td></tr>
+		</table>
+
+		<!-- INRE TABELL VÄRDEN SLUT -->
+
+	  </td>
+
+	  <td width="182" valign="top"></td>
+
+	 </tr>
+	</table>	
+
+	<!-- MELLANTABELL SLUT -->
+
+  </td>
+ </tr>
+</table>
+
+<!-- YTTRE TABELL SLUT -->
+
+<!----------- INFO SLUT ------------>
+
+
+<!----------- BAKGRUND START ------------>
+
+<!-- BAKGRUND TABELL START -->
+
+<table class="infotable"> 
+ <tr> 
+  <td class="infotablecell">
+
+<h1>Background</h1>
+
+<div id="info_background"></div>	
+
+  </td>
+ </tr>
+</table>
+
+<!-- BAKGRUND TABELL SLUT -->
+
+<!----------- BAKGRUND SLUT ------------>
+
+
+<!----------- STYRKOR START ------------>
+
+<!-- STYRKOR TABELL START -->
+
+<table class="infotable"> 
+ <tr> 
+  <td class="infotablecell">
+
+<h1>Strengths</h1>
+
+<div id="info_strengths"></div>
+
+  </td>
+ </tr>
+</table>
+
+<!-- STYRKOR TABELL SLUT -->
+
+<!----------- STYRKOR SLUT ------------>
+
+
+<!----------- SVAGHETER START ------------>
+
+<!-- SVAGHETER TABELL START -->
+
+<table class="infotable"> 
+ <tr> 
+  <td class="infotablecell">
+
+<h1>Weaknesses</h1>
+
+<div id="info_weaknesses"></div>	
+
+  </td>
+ </tr>
+</table>
+
+<!-- SVAGHETER TABELL SLUT -->
+
+<!----------- SVAGHETER SLUT ------------>
+
+
+</body>
+</html>

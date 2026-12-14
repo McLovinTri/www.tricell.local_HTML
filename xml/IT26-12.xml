@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fields xmlns:xfdf="http://ns.adobe.com/xfdf-transition/">
+<Date_of_birth>03-03-1726</Date_of_birth>
+<Name>Phosphophyllite</Name>
+<Sex>N/A</Sex>
+<Height>173 cm</Height>
+<Weight>31 kg</Weight>
+<Blood_type>Zn2Fe</Blood_type>
+<Rank>Junior Data Analyst</Rank>
+<Security_level>C</Security_level>
+<Department>Medical Data Department</Department>
+<Date>19-08-2026</Date>
+<Employee_code>IT26-12</Employee_code>
+
+<Background>
+Thr youngest of the lustrous, they want to help their seniors even though they mostly just cause problems.
+</Background>
+
+<Strengths>
+Stubborn, curious, wants to help.
+</Strengths>
+
+<Weaknesses>
+Stubborn, headstrong, brittle
+</Weaknesses>
+
+</fields>
